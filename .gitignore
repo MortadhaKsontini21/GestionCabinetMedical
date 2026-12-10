@@ -1,0 +1,21 @@
+# Environnement virtuel
+env/
+.venv/
+
+# Base de données
+*.sqlite3
+
+# Fichiers générés
+__pycache__/
+*.py[cod]
+
+# Médias uploadés
+media/
+
+# Django
+*.log
+local_settings.py
+
+# IDE
+.vscode/
+.idea/

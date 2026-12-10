@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Rendez-vous du {{ appointment.appointment_date|date:'d/m/Y' }}{% endblock %}
+{% block content %}
+<div class="card bg-white">
+    <div class="card-body">
+        <div class="d-flex justify-content-between">
+            <h2>Rendez-vous du {{ appointment.appointment_date|date:'d/m/Y à H:i' }}</h2>
+            <div>
+                <a href="{% url 'appointment_update' appointment.pk %}" class="btn btn-warning">Modifier</a>
+                <a href="{% url 'appointment_delete' appointment.pk %}" class="btn btn-danger">Supprimer</a>
+            </div>
+        </div>
+        <dl class="row mt-3">
+            <dt class="col-sm-3">Médecin</dt>
+            <dd class="col-sm-9"><a href="{% url 'doctor_detail' appointment.doctor.pk %}">{{ appointment.doctor }}</a></dd>
+            <dt class="col-sm-3">Patient</dt>
+            <dd class="col-sm-9"><a href="{% url 'patient_detail' appointment.patient.pk %}">{{ appointment.patient }}</a></dd>
+            <dt class="col-sm-3">Durée</dt><dd class="col-sm-9">{{ appointment.duration_minutes }} minutes</dd>
+            <dt class="col-sm-3">Statut</dt><dd class="col-sm-9">{{ appointment.get_status_display }}</dd>
+            <dt class="col-sm-3">Motif</dt><dd class="col-sm-9">{{ appointment.reason|linebreaks }}</dd>
+            <dt class="col-sm-3">Ordonnance</dt>
+            <dd class="col-sm-9">
+                {% if appointment.prescription %}
+                    <a href="{{ appointment.prescription.url }}" target="_blank" class="btn btn-sm btn-outline-primary">📄 Voir l'ordonnance (PDF)</a>
+                {% else %}
+                    Aucune pièce jointe.
+                {% endif %}
+            </dd>
+            <dt class="col-sm-3">Créé le</dt><dd class="col-sm-9">{{ appointment.created_at|date:'d/m/Y H:i' }}</dd>
+            <dt class="col-sm-3">Mis à jour le</dt><dd class="col-sm-9">{{ appointment.updated_at|date:'d/m/Y H:i' }}</dd>
+        </dl>
+    </div>
+</div>
+{% endblock %}

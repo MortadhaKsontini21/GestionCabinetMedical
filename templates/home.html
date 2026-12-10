@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Accueil – Cabinet Médical{% endblock %}
+{% block content %}
+<div class="row g-4 mt-4">
+    <div class="col-md-3">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <h2>👨‍⚕️</h2>
+                <h5>Médecins</h5>
+                <a href="{% url 'doctor_list' %}" class="btn btn-primary">Gérer</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <h2>🧑</h2>
+                <h5>Patients</h5>
+                <a href="{% url 'patient_list' %}" class="btn btn-primary">Gérer</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <h2>🩺</h2>
+                <h5>Spécialités</h5>
+                <a href="{% url 'specialty_list' %}" class="btn btn-primary">Gérer</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <h2>📅</h2>
+                <h5>Rendez-vous</h5>
+                <a href="{% url 'appointment_list' %}" class="btn btn-primary">Gérer</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
